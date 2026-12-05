@@ -1,0 +1,139 @@
+---
+title: "I miei turni"
+format:
+  dashboard:
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(knitr)
+
+miei <- read_csv("miei_turni.csv",
+                 col_types = cols(data = "D", codice = "c", descrizione = "c",
+                                  inizio = "c", fine = "c", ore = "d",
+                                  lavorato = "l", notte = "l", festivo = "l"))
+
+oggi      <- today(tzone = "Europe/Rome")   # data del render, non della visita
+mese_corr <- floor_date(oggi, "month")
+if (!any(floor_date(miei$data, "month") == mese_corr)) {
+  mese_corr <- floor_date(max(miei$data), "month")
+}
+
+gg   <- c("lun", "mar", "mer", "gio", "ven", "sab", "dom")
+mesi <- c("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
+          "agosto", "settembre", "ottobre", "novembre", "dicembre")
+etichetta_mese <- \(d) paste(mesi[month(d)], year(d))
+
+colori_codici <- c("M" = "#9FE1CB", "P" = "#FAC775", "M+P" = "#F0997B", "N" = "#7F77DD",
+                   "G" = "#85B7EB", "SN" = "#D3D1C7", "libero" = "#F1EFE8")
+
+prossimo <- miei |> filter(data >= oggi, lavorato) |> slice_min(data, n = 1)
+nel_mese <- miei |> filter(floor_date(data, "month") == mese_corr)
+```
+
+# Questo mese
+
+## Row {height=18%}
+
+```{r}
+#| content: valuebox
+#| title: "Prossimo turno"
+list(
+  value = if (nrow(prossimo) == 0) "—" else
+    paste0(gg[wday(prossimo$data, week_start = 1)], " ", day(prossimo$data), " · ", prossimo$codice),
+  icon = "clock", color = "primary"
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Turni nel mese"
+list(value = sum(nel_mese$lavorato), icon = "calendar-check", color = "secondary")
+```
+
+```{r}
+#| content: valuebox
+#| title: "Notti nel mese"
+list(value = sum(nel_mese$notte), icon = "moon-stars", color = "secondary")
+```
+
+## Row
+
+```{r}
+#| title: "Calendario"
+cal <- tibble(data = seq(mese_corr, ceiling_date(mese_corr, "month") - 1, by = "day")) |>
+  left_join(miei, by = "data") |>
+  mutate(
+    giorno_sett = factor(wday(data, week_start = 1), levels = 1:7, labels = gg),
+    settimana   = (day(data) + wday(mese_corr, week_start = 1) - 2) %/% 7,
+    etichetta   = paste0(day(data), "\n", if_else(coalesce(codice, "libero") == "libero", "", codice))
+  )
+
+ggplot(cal, aes(giorno_sett, settimana)) +
+  geom_tile(aes(fill = codice), colour = "white", linewidth = 1) +
+  geom_text(aes(label = etichetta), size = 3.5, lineheight = 0.9) +
+  scale_y_reverse() +
+  scale_x_discrete(position = "top") +
+  scale_fill_manual(values = colori_codici, na.value = "grey95", guide = "none") +
+  labs(title = etichetta_mese(mese_corr), x = NULL, y = NULL) +
+  theme_minimal() +
+  theme(panel.grid = element_blank(), axis.text.y = element_blank())
+```
+
+```{r}
+#| title: "Prossimi 14 giorni"
+miei |>
+  filter(data >= oggi, data < oggi + 14) |>
+  transmute(
+    Giorno = paste(gg[wday(data, week_start = 1)], format(data, "%d/%m")),
+    Turno  = codice,
+    Orario = if_else(lavorato & !is.na(inizio), paste0(inizio, "–", fine), "")
+  ) |>
+  kable()
+```
+
+# Storico
+
+```{r}
+#| include: false
+mensile <- miei |>
+  mutate(mese = floor_date(data, "month")) |>
+  summarise(
+    Turni   = sum(lavorato),
+    Notti   = sum(notte),
+    Festivi = sum(lavorato & festivo),
+    ore     = if (anyNA(ore[lavorato])) NA_real_ else sum(ore[lavorato]),
+    .by = mese
+  )
+```
+
+## Row
+
+```{r}
+#| title: "Turni, notti e festivi per mese"
+mensile |>
+  pivot_longer(c(Turni, Notti, Festivi), names_to = "tipo", values_to = "n") |>
+  ggplot(aes(mese, n, fill = tipo)) +
+  geom_col(position = "dodge") +
+  scale_fill_manual(values = c(Turni = "#9FE1CB", Notti = "#7F77DD", Festivi = "#FAC775")) +
+  scale_x_date(date_labels = "%m/%Y", date_breaks = "1 month") +
+  labs(x = NULL, y = "Numero", fill = NULL) +
+  theme_minimal()
+```
+
+```{r}
+#| title: "Riepilogo mensile"
+mensile |>
+  arrange(desc(mese)) |>
+  mutate(mese = format(mese, "%m/%Y")) |>
+  kable(col.names = c("Mese", "Turni", "Notti", "Festivi", "Ore"))
+```
+
+::: {.card}
+Aggiornato il `r format(Sys.time(), "%d/%m/%Y %H:%M")`.
+:::
