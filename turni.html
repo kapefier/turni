@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Turni</title>
+<title>I miei turni</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -42,9 +42,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="turni_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="turni_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="turni_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="turni_files/libs/bootstrap/bootstrap-73412c16a40eb5ae2d90a800efb90965.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="turni_files/libs/bootstrap/bootstrap-dark-5117a3f0030a759293e55193307d9285.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="turni_files/libs/bootstrap/bootstrap-73412c16a40eb5ae2d90a800efb90965.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="turni_files/libs/bootstrap/bootstrap-6213cf25c19184e4355dd56182c938e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="turni_files/libs/bootstrap/bootstrap-dark-6213cf25c19184e4355dd56182c938e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="turni_files/libs/bootstrap/bootstrap-6213cf25c19184e4355dd56182c938e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="turni_files/libs/quarto-dashboard/quarto-dashboard.js"></script>
 <script src="turni_files/libs/quarto-dashboard/stickythead.js"></script>
 
@@ -53,181 +53,13 @@ ul.task-list li input[type="checkbox"] {
 <script src="turni_files/libs/quarto-dashboard/web-components.js" type="module"></script>
 <script src="turni_files/libs/quarto-dashboard/components.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
 
 
 </head>
 
-<body class="quarto-dashboard dashboard-fill fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
-    const toggleBodyColorMode = (bsSheetEl) => {
-      const mode = bsSheetEl.getAttribute("data-mode");
-      const bodyEl = window.document.querySelector("body");
-      if (mode === "dark") {
-        bodyEl.classList.add("quarto-dark");
-        bodyEl.classList.remove("quarto-light");
-      } else {
-        bodyEl.classList.add("quarto-light");
-        bodyEl.classList.remove("quarto-dark");
-      }
-    }
-    const toggleBodyColorPrimary = () => {
-      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
-      if (bsSheetEl) {
-        toggleBodyColorMode(bsSheetEl);
-      }
-    }
-    const setColorSchemeToggle = (alternate) => {
-      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-      for (let i=0; i < toggles.length; i++) {
-        const toggle = toggles[i];
-        if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
-          if (alternate) {
-            toggle.classList.add("alternate");
-          } else {
-            toggle.classList.remove("alternate");
-          }
-        }
-      }
-    };
-    const toggleColorMode = (alternate) => {
-      // Switch the stylesheets
-      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
-      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-      manageTransitions('#quarto-margin-sidebar .nav-link', false);
-      if (alternate) {
-        // note: dark is layered on light, we don't disable primary!
-        enableStylesheet(alternateStylesheets);
-        for (const sheetNode of alternateStylesheets) {
-          if (sheetNode.id === "quarto-bootstrap") {
-            toggleBodyColorMode(sheetNode);
-          }
-        }
-      } else {
-        disableStylesheet(alternateStylesheets);
-        enableStylesheet(primaryStylesheets)
-        toggleBodyColorPrimary();
-      }
-      manageTransitions('#quarto-margin-sidebar .nav-link', true);
-      // Switch the toggles
-      setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
-      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-        manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
-        setTimeout(() => {
-          window.scrollTo(0, scrollY);
-          manageTransitions("body", true);
-        }, 40);
-      }
-    }
-    const disableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        stylesheet.rel = 'disabled-stylesheet';
-      }
-    }
-    const enableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
-          stylesheet.rel = 'stylesheet';
-        }
-      }
-    }
-    const manageTransitions = (selector, allowTransitions) => {
-      const els = window.document.querySelectorAll(selector);
-      for (let i=0; i < els.length; i++) {
-        const el = els[i];
-        if (allowTransitions) {
-          el.classList.remove('notransition');
-        } else {
-          el.classList.add('notransition');
-        }
-      }
-    }
-    const isFileUrl = () => {
-      return window.location.protocol === 'file:';
-    }
-    const hasAlternateSentinel = () => {
-      let styleSentinel = getColorSchemeSentinel();
-      if (styleSentinel !== null) {
-        return styleSentinel === "alternate";
-      } else {
-        return false;
-      }
-    }
-    const setStyleSentinel = (alternate) => {
-      const value = alternate ? "alternate" : "default";
-      if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
-      } else {
-        localAlternateSentinel = value;
-      }
-    }
-    const getColorSchemeSentinel = () => {
-      if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
-        return storageValue != null ? storageValue : localAlternateSentinel;
-      } else {
-        return localAlternateSentinel;
-      }
-    }
-    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-      let newTheme = '';
-      if(authorPrefersDark) {
-        newTheme = isAlternate ? baseTheme : alternateTheme;
-      } else {
-        newTheme = isAlternate ? alternateTheme : baseTheme;
-      }
-      const changeGiscusTheme = () => {
-        // From: https://github.com/giscus/giscus/issues/336
-        const sendMessage = (message) => {
-          const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe) return;
-          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-        }
-        sendMessage({
-          setConfig: {
-            theme: newTheme
-          }
-        });
-      }
-      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-      if (isGiscussLoaded) {
-        changeGiscusTheme();
-      }
-    };
-    const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-    // Dark / light mode switch
-    window.quartoToggleColorScheme = () => {
-      // Read the current dark / light value
-      let toAlternate = !hasAlternateSentinel();
-      toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
-      setStyleSentinel(toAlternate);
-      toggleGiscusIfUsed(toAlternate, darkModeDefault);
-      window.dispatchEvent(new Event('resize'));
-    };
-    // Switch to dark mode if need be
-    if (hasAlternateSentinel()) {
-      toggleColorMode(true);
-    } else {
-      toggleColorMode(false);
-    }
-  </script>
+<body class="quarto-dashboard dashboard-fill fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <header id="quarto-dashboard-header">
 <nav class="navbar navbar-expand-md slim" data-bs-theme="dark">
@@ -241,81 +73,126 @@ ul.task-list li input[type="checkbox"] {
 
 
       <div class="navbar-title">
-        <div class="navbar-title-text"><a href="#">Turni</a></div>
+        <div class="navbar-title-text"><a href="#">I miei turni</a></div>
         
         
       </div>
     </div>
-<button class="quarto-color-scheme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" onclick="window.quartoToggleColorScheme(); return false;"><i class="bi"></i></button><div id="dashboard-collapse" class="navbar-collapse collapse"><ul class="navbar-nav navbar-nav-scroll me-auto" role="tablist"><li class="nav-item" role="presentation"><a id="tab-questo-mese" class="nav-link active" data-bs-toggle="tab" role="tab" data-bs-target="#questo-mese" data-scrolling="false" href="#questo-mese" aria-controls="questo-mese" aria-selected="true"><span class="nav-link-text">Questo mese</span></a></li><li class="nav-item" role="presentation"><a id="tab-storico" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#storico" data-scrolling="false" href="#storico" aria-controls="storico" aria-selected="false"><span class="nav-link-text">Storico</span></a></li></ul><div class="quarto-dashboard-links"><a class="quarto-dashboard-link" href="https://calendar.google.com"><i class="bi bi-calendar"></i></a></div></div></div>
+<div id="dashboard-collapse" class="navbar-collapse collapse"><ul class="navbar-nav navbar-nav-scroll me-auto" role="tablist"><li class="nav-item" role="presentation"><a id="tab-calendario" class="nav-link active" data-bs-toggle="tab" role="tab" data-bs-target="#calendario" data-scrolling="false" href="#calendario" aria-controls="calendario" aria-selected="true"><span class="nav-link-text">Calendario</span></a></li><li class="nav-item" role="presentation"><a id="tab-storico" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#storico" data-scrolling="false" href="#storico" aria-controls="storico" aria-selected="false"><span class="nav-link-text">Storico</span></a></li></ul></div></div>
 </nav>
 </header>
 <div class="page-layout-custom quarto-dashboard-content bslib-gap-spacing html-fill-container bslib-page-fill quarto-dashboard-pages" id="quarto-document-content" tabindex="-1" role="main">  
 
-
 <div class="bslib-grid-item html-fill-item tab-content bslib-grid" data-layout="fill" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
-<div id="questo-mese" class="dashboard-page tab-pane show active html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-questo-mese">
-<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 18fr) minmax(3em, 82fr); grid-auto-columns: minmax(0, 1fr);">
-<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
+<div id="calendario" class="dashboard-page tab-pane show active html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-calendario">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" data-width="68%" style="display: grid; grid-template-columns: minmax(3em, 1fr);
 grid-auto-rows: minmax(0, 1fr);">
-<div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-primary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
-<div class="card-body html-fill-item html-fill-container">
-<div data-icon="clock" class="html-fill-item html-fill-container value-box-grid">
-<div class="value-box-showcase html-fill-item html-fill-container">
-
-<i class="bi bi-clock"></i></div>
-<div class="value-box-area">
-<p class="value-box-title">
-Prossimo turno
-</p>
-<p class="value-box-value">
-lun 7 · M+P
-</p>
-</div>
-</div>
-</div>
-<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-secondary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
-<div class="card-body html-fill-item html-fill-container">
-<div data-icon="calendar-check" class="html-fill-item html-fill-container value-box-grid">
-<div class="value-box-showcase html-fill-item html-fill-container">
-
-<i class="bi bi-calendar-check"></i></div>
-<div class="value-box-area">
-<p class="value-box-title">
-Turni nel mese
-</p>
-<p class="value-box-value">
-16
-</p>
-</div>
-</div>
-</div>
-<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-secondary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
-<div class="card-body html-fill-item html-fill-container">
-<div data-icon="moon-stars" class="html-fill-item html-fill-container value-box-grid">
-<div class="value-box-showcase html-fill-item html-fill-container">
-
-<i class="bi bi-moon-stars"></i></div>
-<div class="value-box-area">
-<p class="value-box-title">
-Notti nel mese
-</p>
-<p class="value-box-value">
-5
-</p>
-</div>
-</div>
-</div>
-<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
-</div>
-<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
-grid-auto-rows: minmax(0, 1fr);">
-<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Calendario" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Mese" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 <div class="card-header"><div class="card-title"><span style="display: inline">
-Calendario
+Mese
 </span></div></div>
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
-<img src="turni_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-dashboard-img-contain">
+
+<div class="gc-bar html-fill-item html-fill-container">
+  <button id="gc-prev" aria-label="Mese precedente">‹</button>
+  <button id="gc-next-m" aria-label="Mese successivo">›</button>
+  <button id="gc-oggi" class="gc-oggi">Oggi</button>
+  <span id="gc-title" class="gc-title"></span>
+  <span id="gc-tot" class="gc-tot"></span>
+</div>
+<div id="gc-grid" class="gc-grid html-fill-item html-fill-container"></div>
+<script>
+(function () {
+  const G = [{"d":"2026-12-01","l":true,"n":true,"r":false,"f":false,"ev":[{"t":"N","h":"19:30–08:30","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2026-12-02","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(sn)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-03","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(r)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-04","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"P","h":"13:30–20:30","bg":"#7986CB","fg":"#ffffff"}]},{"d":"2026-12-05","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2026-12-06","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2026-12-07","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"M+P","h":"07:30–20:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2026-12-08","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2026-12-09","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"P","h":"13:30–20:30","bg":"#7986CB","fg":"#ffffff"}]},{"d":"2026-12-10","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"M","h":"07:30–15:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2026-12-11","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"M","h":"07:30–15:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2026-12-12","l":true,"n":false,"r":false,"f":true,"ev":[{"t":"G","h":"07:30–20:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2026-12-13","l":true,"n":true,"r":false,"f":true,"ev":[{"t":"N","h":"19:30–08:30","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2026-12-14","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(sn)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-15","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"M","h":"07:30–15:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2026-12-16","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"P","h":"13:30–20:30","bg":"#7986CB","fg":"#ffffff"}]},{"d":"2026-12-17","l":true,"n":true,"r":false,"f":false,"ev":[{"t":"N","h":"19:30–08:30","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2026-12-18","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(sn)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-19","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2026-12-20","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2026-12-21","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"M+P","h":"07:30–20:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2026-12-22","l":true,"n":true,"r":false,"f":false,"ev":[{"t":"N","h":"19:30–08:30","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2026-12-23","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(sn)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-24","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"P","h":"13:30–20:30","bg":"#7986CB","fg":"#ffffff"}]},{"d":"2026-12-25","l":true,"n":true,"r":false,"f":true,"ev":[{"t":"N","h":"19:30–08:30","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2026-12-26","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2026-12-27","l":true,"n":false,"r":false,"f":true,"ev":[{"t":"G","h":"07:30–20:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2026-12-28","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(r)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-29","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(r)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-30","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(r)","h":"","bg":"#D9D9D9","fg":"#3c4043"}]},{"d":"2026-12-31","l":false,"n":false,"r":false,"f":false,"ev":[{"t":"(F)","h":"","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2027-01-01","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2027-01-02","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2027-01-03","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2027-01-04","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"M+P","h":"07:30–20:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2027-01-05","l":true,"n":true,"r":false,"f":false,"ev":[{"t":"N","h":"19:30–08:30","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2027-01-06","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2027-01-07","l":true,"n":false,"r":false,"f":false,"ev":[{"t":"M","h":"07:30–15:30","bg":"#039BE5","fg":"#ffffff"}]},{"d":"2027-01-08","l":true,"n":true,"r":false,"f":false,"ev":[{"t":"N","h":"19:30–08:30","bg":"#3F51B5","fg":"#ffffff"}]},{"d":"2027-01-09","l":false,"n":false,"r":false,"f":true,"ev":[]},{"d":"2027-01-10","l":true,"n":false,"r":false,"f":true,"ev":[{"t":"G","h":"07:30–20:30","bg":"#039BE5","fg":"#ffffff"}]}];
+  const per = Object.fromEntries(G.map(g => [g.d, g]));
+  const mesi = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio",
+                "agosto","settembre","ottobre","novembre","dicembre"];
+  const gg = ["lun","mar","mer","gio","ven","sab","dom"];
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const oggi = iso(new Date());                      // data di chi guarda, non del render
+  const mesiDisp = [...new Set(G.map(g => g.d.slice(0, 7)))].sort();
+  const meseOggi = mesiDisp.includes(oggi.slice(0, 7)) ? oggi.slice(0, 7)
+                                                       : mesiDisp[mesiDisp.length - 1];
+  let corr = meseOggi;
+  const chip = e => `<div class="gc-chip" style="background:${e.bg};color:${e.fg}" title="${e.t} ${e.h}">${e.t}</div>`;
+  const chipOra = e => `<div class="gc-chip" style="background:${e.bg};color:${e.fg}">${e.t}${e.h ? " · " + e.h : ""}</div>`;
+
+  function mese() {
+    const [y, m] = corr.split("-").map(Number);
+    const offset = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+    const n = new Date(y, m, 0).getDate();
+    let html = gg.map(x => `<div class="gc-h">${x}</div>`).join("");
+    for (let i = 0; i < offset; i++) html += `<div class="gc-cell"></div>`;
+    const tot = { l: 0, n: 0, r: 0 };
+    for (let d = 1; d <= n; d++) {
+      const k = `${y}-${pad(m)}-${pad(d)}`, g = per[k];
+      if (g) { tot.l += g.l ? 1 : 0; tot.n += g.n ? 1 : 0; tot.r += g.r ? 1 : 0; }
+      const fest = (g && g.f) || (offset + d - 1) % 7 >= 5;
+      html += `<div class="gc-cell${fest ? " gc-fest" : ""}">` +
+              `<div class="gc-num${k === oggi ? " gc-today" : ""}">${d}</div>` +
+              (g ? g.ev.map(chip).join("") : "") + `</div>`;
+    }
+    document.getElementById("gc-grid").innerHTML = html;
+    document.getElementById("gc-title").textContent = `${mesi[m - 1]} ${y}`;
+    document.getElementById("gc-tot").textContent =
+      `${tot.l} turni · ${tot.n} notti · ${tot.r} reperibilità`;
+    const i = mesiDisp.indexOf(corr);
+    document.getElementById("gc-prev").disabled = i <= 0;
+    document.getElementById("gc-next-m").disabled = i >= mesiDisp.length - 1;
+  }
+  const sposta = s => { const i = mesiDisp.indexOf(corr) + s;
+                        if (i >= 0 && i < mesiDisp.length) { corr = mesiDisp[i]; mese(); } };
+
+  function laterali() {
+    const futuri = G.filter(g => g.d >= oggi);
+    const p = futuri.find(g => g.l || g.r);
+    const etich = d => { const x = new Date(d + "T12:00:00");
+                         return gg[(x.getDay() + 6) % 7] + " " + x.getDate() + " " + mesi[x.getMonth()]; };
+    document.getElementById("gc-prossimo").innerHTML = p
+      ? `<div class="gc-muted">${p.d === oggi ? "Oggi" : etich(p.d)}</div>` +
+        p.ev.map(e => `<span class="gc-chip" style="background:${e.bg};color:${e.fg}">${e.t}</span>` +
+                      (e.h ? `<span class="gc-muted">${e.h}</span> ` : "")).join("<br>")
+      : `<span class="gc-muted">Nessun turno in programma</span>`;
+    const lim = iso(new Date(Date.now() + 14 * 864e5));
+    document.getElementById("gc-agenda").innerHTML = futuri
+      .filter(g => g.d < lim && g.ev.length > 0)
+      .map(g => { const x = new Date(g.d + "T12:00:00");
+                  return `<div class="gc-ag-day"><div class="gc-ag-date${g.d === oggi ? " gc-ag-oggi" : ""}">` +
+                         `${gg[(x.getDay() + 6) % 7]}<b>${x.getDate()}</b></div>` +
+                         `<div class="gc-ag-ev">${g.ev.map(chipOra).join("")}</div></div>`; })
+      .join("") || `<span class="gc-muted">Niente nei prossimi 14 giorni</span>`;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("gc-prev").onclick = () => sposta(-1);
+    document.getElementById("gc-next-m").onclick = () => sposta(1);
+    document.getElementById("gc-oggi").onclick = () => { corr = meseOggi; mese(); };
+    mese();
+    laterali();
+  });
+})();
+</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" data-width="32%" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Prossimo turno" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Prossimo turno
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div id="gc-prossimo" class="gc-next html-fill-item html-fill-container"></div>
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -329,87 +206,7 @@ Prossimi 14 giorni
 </span></div></div>
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Giorno</th>
-<th style="text-align: left;">Turno</th>
-<th style="text-align: left;">Orario</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">lun 07/12</td>
-<td style="text-align: left;">M+P</td>
-<td style="text-align: left;">07:30–20:30</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">mar 08/12</td>
-<td style="text-align: left;">libero</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">mer 09/12</td>
-<td style="text-align: left;">P</td>
-<td style="text-align: left;">13:30–20:30</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">gio 10/12</td>
-<td style="text-align: left;">M</td>
-<td style="text-align: left;">07:30–15:30</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">ven 11/12</td>
-<td style="text-align: left;">M</td>
-<td style="text-align: left;">07:30–15:30</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sab 12/12</td>
-<td style="text-align: left;">G</td>
-<td style="text-align: left;">07:30–20:30</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">dom 13/12</td>
-<td style="text-align: left;">N</td>
-<td style="text-align: left;">19:30–8:30</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">lun 14/12</td>
-<td style="text-align: left;">SN</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">mar 15/12</td>
-<td style="text-align: left;">M</td>
-<td style="text-align: left;">07:30–15:30</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">mer 16/12</td>
-<td style="text-align: left;">P</td>
-<td style="text-align: left;">13:30–20:30</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">gio 17/12</td>
-<td style="text-align: left;">N</td>
-<td style="text-align: left;">19:30–8:30</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">ven 18/12</td>
-<td style="text-align: left;">SN</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">sab 19/12</td>
-<td style="text-align: left;">libero</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">dom 20/12</td>
-<td style="text-align: left;">libero</td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table>
+<div id="gc-agenda" class="html-fill-item html-fill-container"></div>
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -425,13 +222,13 @@ Prossimi 14 giorni
 <div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
 <div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
 grid-auto-rows: minmax(0, 1fr);">
-<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Turni, notti e festivi per mese" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Turni, notti, festivi e reperibilità per mese" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 <div class="card-header"><div class="card-title"><span style="display: inline">
-Turni, notti e festivi per mese
+Turni, notti, festivi e reperibilità per mese
 </span></div></div>
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
-<img src="turni_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid quarto-dashboard-img-contain">
+<img src="turni_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-dashboard-img-contain">
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -446,13 +243,26 @@ Riepilogo mensile
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
 <table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 20%">
+<col style="width: 19%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Mese</th>
 <th style="text-align: right;">Turni</th>
 <th style="text-align: right;">Notti</th>
 <th style="text-align: right;">Festivi</th>
-<th style="text-align: right;">Ore</th>
+<th style="text-align: right;">Reperibilità</th>
+<th style="text-align: left;">Ore lavorate</th>
+<th style="text-align: left;">Ore ferie/assenze</th>
+<th style="text-align: left;">Ore reperibilità</th>
 </tr>
 </thead>
 <tbody>
@@ -461,14 +271,20 @@ Riepilogo mensile
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">60</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">60:00</td>
+<td style="text-align: left;">0:00</td>
+<td style="text-align: left;">0:00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">12/2026</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">169</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">169:00</td>
+<td style="text-align: left;">0:00</td>
+<td style="text-align: left;">0:00</td>
 </tr>
 </tbody>
 </table>
@@ -481,7 +297,7 @@ Riepilogo mensile
     </span>
 </bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 <div class="card-body html-fill-item html-fill-container">
-<p>Aggiornato il 07/12/2026 22:36.</p>
+<p>Aggiornato il 08/12/2026 00:31.</p>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
     <template>Expand</template>
@@ -499,54 +315,6 @@ Riepilogo mensile
 
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    // Ensure there is a toggle, if there isn't float one in the top right
-    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-      const i = window.document.createElement("i");
-      i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
-    }
-    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
